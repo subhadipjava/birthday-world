@@ -599,7 +599,7 @@ document.getElementById("finalName").textContent = FRIEND_NAME;
 // Background birthday music
 
 const backgroundMusic = new Audio(
-  "audio/birthday-music.mp3"
+  "./audio/birthday-music.mp3"
 );
 
 backgroundMusic.loop = true;
@@ -607,9 +607,9 @@ backgroundMusic.volume = 0.35;
 
 // Sound effects
 
-const giftSound = new Audio("audio/gift-open.mp3");
-const candleSound = new Audio("audio/candle-blow.mp3");
-const fireworksSound = new Audio("audio/fireworks.mp3");
+const giftSound = new Audio("./audio/gift-open.mp3");
+const candleSound = new Audio("./audio/candle-blow.mp3");
+const fireworksSound = new Audio("./audio/fireworks.mp3");
 
 giftSound.volume = 0.7;
 candleSound.volume = 0.7;
