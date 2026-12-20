@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birthday World | A Magical Surprise</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+
+<body>
+
+  <div id="loading">Entering Birthday World...</div>
+
+  <div id="scene-container"></div>
+
+  <div class="stars-overlay"></div>
+
+<button id="musicToggle" class="music-toggle">
+  ♫ Music: OFF
+</button>
+
+
+  <!-- Welcome Screen -->
+  <section id="welcome" class="screen active">
+    <div class="welcome-content">
+      <div class="small-label">A LITTLE WORLD OF MAGIC</div>
+      <h1>Welcome to<br><span>Birthday World</span></h1>
+      <p>Someone special deserves something magical.</p>
+      <button id="startBtn" class="main-btn">
+        Enter Your Surprise ✨
+      </button>
+      <div class="scroll-note">A magical journey awaits you</div>
+    </div>
+  </section>
+
+  <!-- Gift Screen -->
+  <section id="giftScreen" class="screen">
+    <div class="content">
+      <div class="small-label">SOMETHING SPECIAL FOR YOU</div>
+      <h2>A little gift, just for you 🎁</h2>
+      <p>There is a surprise waiting inside...</p>
+      <button id="openGiftBtn" class="main-btn">
+        Open Your Gift
+      </button>
+    </div>
+  </section>
+
+  <!-- Cake Screen -->
+  <section id="cakeScreen" class="screen">
+    <div class="content">
+      <div class="small-label">MAKE A WISH</div>
+      <h2>Happy Birthday! 🎂</h2>
+      <p>Close your eyes, make a wish and blow out the candles.</p>
+      <button id="blowBtn" class="main-btn">
+        Blow the Candles ✨
+      </button>
+    </div>
+  </section>
+
+  <!-- Memory Screen -->
+  <section id="memoryScreen" class="screen">
+    <div class="content memory-content">
+      <div class="small-label">LITTLE MOMENTS, BIG MEMORIES</div>
+      <h2>Beautiful Memories 💜</h2>
+      <p>Every moment becomes a beautiful memory.</p>
+
+      <div class="memory-grid">
+        <div class="memory-card">
+          <div class="photo photo-one">📸</div>
+          <h3>Beautiful Moments</h3>
+          <p>Some moments stay forever.</p>
+        </div>
+
+        <div class="memory-card">
+          <div class="photo photo-two">🌸</div>
+          <h3>Special Memories</h3>
+          <p>Life is better with friends.</p>
+        </div>
+
+        <div class="memory-card">
+          <div class="photo photo-three">✨</div>
+          <h3>Endless Smiles</h3>
+          <p>Keep smiling, always.</p>
+        </div>
+      </div>
+
+      <button id="messageBtn" class="main-btn">
+        Read Your Special Message 💌
+      </button>
+    </div>
+  </section>
+
+  <!-- Message Screen -->
+  <section id="messageScreen" class="screen">
+    <div class="content message-content">
+      <div class="small-label">A MESSAGE FROM THE HEART</div>
+      <h2>Dear <span id="friendName">Best Friend</span> 💜</h2>
+
+      <div class="message-card">
+        <p>
+          Wishing you a birthday filled with happiness,
+          laughter, love and endless beautiful moments.
+        </p>
+        <p>
+          May all your dreams come true and may this new
+          chapter of your life bring you countless reasons
+          to smile.
+        </p>
+        <p>
+          Thank you for being such a wonderful friend.
+          Keep shining and never stop being amazing!
+        </p>
+        <h3>With lots of love 💜</h3>
+      </div>
+
+      <button id="finalBtn" class="main-btn">
+        Let's Celebrate! 🎆
+      </button>
+    </div>
+  </section>
+
+  <!-- Finale Screen -->
+  <section id="finalScreen" class="screen">
+    <div class="content final-content">
+      <div class="small-label">YOUR SPECIAL DAY</div>
+      <h1>Happy Birthday!</h1>
+      <h2 id="finalName">Best Friend</h2>
+      <p>May your world always be full of magic. ✨</p>
+      <button id="replayBtn" class="main-btn">
+        Experience Again ↻
+      </button>
+    </div>
+  </section>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
