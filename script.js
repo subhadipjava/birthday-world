@@ -1,4 +1,3 @@
-
 import * as THREE from 'three';
 
 // =====================================
@@ -138,8 +137,6 @@ function createGift() {
   box.castShadow = true;
   giftGroup.add(box);
 
-  // Ribbon across the box
-
   const ribbon1 = new THREE.Mesh(
     new THREE.BoxGeometry(0.3, 1.42, 1.94),
     goldMaterial
@@ -153,8 +150,6 @@ function createGift() {
   );
 
   giftGroup.add(ribbon2);
-
-  // Gift lid
 
   const lidGroup = new THREE.Group();
 
@@ -173,9 +168,8 @@ function createGift() {
 
   lidGroup.add(lidRibbon);
 
-  // Bow loops
-
   for (let side of [-1, 1]) {
+
     const bow = new THREE.Mesh(
       new THREE.TorusGeometry(0.22, 0.055, 10, 24),
       goldMaterial
@@ -184,6 +178,7 @@ function createGift() {
     bow.position.set(side * 0.2, 0.3, 0);
     bow.rotation.y = side * 0.4;
     bow.scale.set(1.1, 0.7, 0.7);
+
     lidGroup.add(bow);
   }
 
@@ -196,11 +191,11 @@ function createGift() {
 
 createGift();
 
-// Welcome screen gift position
 const WELCOME_GIFT_X = -4.2;
 const WELCOME_GIFT_SCALE = 0.85;
 
 giftGroup.position.set(WELCOME_GIFT_X, 0.2, 0);
+
 giftGroup.scale.set(
   WELCOME_GIFT_SCALE,
   WELCOME_GIFT_SCALE,
@@ -333,7 +328,9 @@ function createCake() {
 
     const leaf = new THREE.Mesh(
       new THREE.ConeGeometry(0.08, 0.16, 6),
-      new THREE.MeshStandardMaterial({ color: 0x4cbd70 })
+      new THREE.MeshStandardMaterial({
+        color: 0x4cbd70
+      })
     );
 
     leaf.position.set(
@@ -384,7 +381,7 @@ function createCake() {
     glow.position.copy(flame.position);
     glow.userData.isFlame = true;
 
-        cakeGroup.add(glow);
+    cakeGroup.add(glow);
   }
 
   // Magical cake glow
@@ -397,7 +394,7 @@ function createCake() {
   goldenGlow.position.set(0, 1.5, 0.5);
   cakeGroup.add(goldenGlow);
 
-  // Glowing magical ring around cake
+  // Glowing magical ring
 
   const magicalRing = new THREE.Mesh(
     new THREE.TorusGeometry(1.9, 0.035, 16, 100),
@@ -410,12 +407,12 @@ function createCake() {
 
   magicalRing.rotation.x = Math.PI / 2;
   magicalRing.position.y = -0.55;
+
   cakeGroup.add(magicalRing);
 }
 
 createCake();
 
-// Cake position
 cakeGroup.position.set(0, -0.15, 0);
 cakeGroup.scale.set(1, 1, 1);
 cakeGroup.rotation.set(0, 0, 0);
@@ -513,7 +510,6 @@ function createGiftSparkles() {
   }
 }
 
-
 // =====================================
 // 9. FIREWORK PARTICLES
 // =====================================
@@ -596,17 +592,18 @@ document.getElementById("finalName").textContent = FRIEND_NAME;
 // 11. BIRTHDAY WORLD AUDIO SYSTEM
 // =====================================
 
-// Background birthday music
+// IMPORTANT: GitHub audio folder paths
 
-// Background birthday music
-const backgroundMusic = new Audio("./birthday-music.mp3");
+const backgroundMusic = new Audio("./audio/birthday-music.mp3");
+
 backgroundMusic.loop = true;
 backgroundMusic.volume = 0.35;
 
 // Sound effects
-const giftSound = new Audio("./gift-open.mp3");
-const candleSound = new Audio("./candle-blow.mp3");
-const fireworksSound = new Audio("./fireworks.mp3");
+
+const giftSound = new Audio("./audio/gift-open.mp3");
+const candleSound = new Audio("./audio/candle-blow.mp3");
+const fireworksSound = new Audio("./audio/fireworks.mp3");
 
 giftSound.volume = 0.7;
 candleSound.volume = 0.7;
@@ -634,13 +631,16 @@ async function toggleMusic() {
   if (!musicPlaying) {
 
     try {
+
       await backgroundMusic.play();
 
       musicPlaying = true;
       musicToggle.textContent = "♫ Music: ON";
 
     } catch (error) {
+
       console.log("Music could not start:", error);
+      musicToggle.textContent = "♫ Music: OFF";
     }
 
   } else {
@@ -666,21 +666,18 @@ let currentStage = 0;
 
 document.getElementById("startBtn").addEventListener("click", () => {
 
-  // Start background music after user interaction
   if (!musicPlaying) {
     toggleMusic();
   }
 
   currentStage = 1;
 
-  // Move the gift from the left to the centre
   gsap.to(giftGroup.position, {
     x: 0,
     duration: 1.2,
     ease: "power2.out"
   });
 
-  // Restore normal gift size
   gsap.to(giftGroup.scale, {
     x: 1,
     y: 1,
@@ -700,6 +697,9 @@ document.getElementById("startBtn").addEventListener("click", () => {
   });
 });
 
+// -------------------------------------
+// OPEN GIFT BUTTON
+// -------------------------------------
 
 document.getElementById("openGiftBtn").addEventListener("click", () => {
 
@@ -709,13 +709,13 @@ document.getElementById("openGiftBtn").addEventListener("click", () => {
 
   playSound(giftSound);
 
-  // Magical sparkle burst
   createGiftSparkles();
 
-  // Purple and golden light burst
   const giftGlow = new THREE.PointLight(0xc477ff, 0, 8);
+
   giftGlow.position.copy(giftGroup.position);
   giftGlow.position.y += 1;
+
   scene.add(giftGlow);
 
   gsap.to(giftGlow, {
@@ -726,7 +726,6 @@ document.getElementById("openGiftBtn").addEventListener("click", () => {
     onComplete: () => scene.remove(giftGlow)
   });
 
-  // Open the gift lid smoothly
   const lid = giftGroup.userData.lid;
 
   gsap.to(lid.rotation, {
@@ -742,7 +741,6 @@ document.getElementById("openGiftBtn").addEventListener("click", () => {
     ease: "power2.out"
   });
 
-  // Make gift slightly smaller
   gsap.to(giftGroup.scale, {
     x: 0.7,
     y: 0.7,
@@ -751,7 +749,6 @@ document.getElementById("openGiftBtn").addEventListener("click", () => {
     ease: "power2.inOut"
   });
 
-  // Show the birthday cake
   setTimeout(() => {
 
     giftGroup.visible = false;
@@ -769,7 +766,6 @@ document.getElementById("openGiftBtn").addEventListener("click", () => {
 
   }, 1600);
 });
-
 
 // -------------------------------------
 // BLOW CANDLES BUTTON
@@ -797,8 +793,6 @@ document.getElementById("blowBtn").addEventListener("click", () => {
       child.visible = false;
     }
   });
-
-  // Small celebration
 
   for (let i = 0; i < 4; i++) {
     setTimeout(createFirework, i * 350);
@@ -851,7 +845,7 @@ document.getElementById("replayBtn").addEventListener("click", () => {
 
   currentStage = 0;
 
-  // Reset gift position and size
+  // Reset gift
 
   giftGroup.visible = true;
 
@@ -884,13 +878,20 @@ document.getElementById("replayBtn").addEventListener("click", () => {
   cakeGroup.rotation.set(0, 0, 0);
   cakeGroup.scale.set(1, 1, 1);
 
-  // Reset cake candles
+  // Reset candles
 
   cakeGroup.children.forEach(child => {
 
     if (child.userData.isFlame) {
+
       child.visible = true;
-      child.scale.set(0.7, 1.5, 0.7);
+
+      if (child.isLight) {
+        child.intensity = 2;
+      } else {
+        child.scale.set(0.7, 1.5, 0.7);
+        child.rotation.set(0, 0, 0);
+      }
     }
   });
 
@@ -901,6 +902,16 @@ document.getElementById("replayBtn").addEventListener("click", () => {
   });
 
   fireworks.length = 0;
+
+  // Clear gift sparkles
+
+  giftSparkles.forEach(particle => {
+    scene.remove(particle);
+    particle.geometry.dispose();
+    particle.material.dispose();
+  });
+
+  giftSparkles.length = 0;
 
   // Return to welcome page
 
@@ -963,33 +974,32 @@ function animate() {
     }
   });
 
-// Gift sparkle animation
+  // Gift sparkle animation
 
-for (let i = giftSparkles.length - 1; i >= 0; i--) {
+  for (let i = giftSparkles.length - 1; i >= 0; i--) {
 
-  const particle = giftSparkles[i];
+    const particle = giftSparkles[i];
 
-  particle.position.add(particle.userData.velocity);
+    particle.position.add(particle.userData.velocity);
 
-  particle.userData.life -= 0.016;
+    particle.userData.life -= 0.016;
 
-  particle.material.opacity = Math.max(
-    0,
-    particle.userData.life / 1.5
-  );
+    particle.material.opacity = Math.max(
+      0,
+      particle.userData.life / 1.5
+    );
 
-  particle.scale.multiplyScalar(0.99);
+    particle.scale.multiplyScalar(0.99);
 
-  if (particle.userData.life <= 0) {
+    if (particle.userData.life <= 0) {
 
-    scene.remove(particle);
-    particle.geometry.dispose();
-    particle.material.dispose();
+      scene.remove(particle);
+      particle.geometry.dispose();
+      particle.material.dispose();
 
-    giftSparkles.splice(i, 1);
+      giftSparkles.splice(i, 1);
+    }
   }
-}
-
 
   // Firework animation
 
@@ -1021,6 +1031,7 @@ for (let i = giftSparkles.length - 1; i >= 0; i--) {
       scene.remove(item.group);
 
       item.group.traverse(object => {
+
         if (object.geometry) object.geometry.dispose();
         if (object.material) object.material.dispose();
       });
@@ -1030,21 +1041,29 @@ for (let i = giftSparkles.length - 1; i >= 0; i--) {
   }
 
   // Magical candle flame animation
-cakeGroup.children.forEach((child) => {
-  if (child.userData.isFlame && child.isLight) {
-    child.intensity = 1.8 + Math.sin(elapsed * 12 + child.position.x * 5) * 0.5;
-  }
 
-  if (child.userData.isFlame && !child.isLight) {
-    const flicker = Math.sin(elapsed * 15 + child.position.x * 8);
+  cakeGroup.children.forEach(child => {
 
-    child.scale.x = 0.7 + flicker * 0.08;
-    child.scale.y = 1.5 + flicker * 0.15;
-    child.scale.z = 0.7 + flicker * 0.08;
+    if (child.userData.isFlame && child.isLight) {
 
-    child.rotation.z = Math.sin(elapsed * 10 + child.position.x * 4) * 0.08;
-  }
-});
+      child.intensity =
+        1.8 + Math.sin(elapsed * 12 + child.position.x * 5) * 0.5;
+    }
+
+    if (child.userData.isFlame && !child.isLight && child.visible) {
+
+      const flicker = Math.sin(
+        elapsed * 15 + child.position.x * 8
+      );
+
+      child.scale.x = 0.7 + flicker * 0.08;
+      child.scale.y = 1.5 + flicker * 0.15;
+      child.scale.z = 0.7 + flicker * 0.08;
+
+      child.rotation.z =
+        Math.sin(elapsed * 10 + child.position.x * 4) * 0.08;
+    }
+  });
 
   renderer.render(scene, camera);
 }
